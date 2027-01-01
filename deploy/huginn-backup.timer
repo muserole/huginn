@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up Huginn daily at 02:30 local time
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+AccuracySec=1s
+Persistent=true
+Unit=huginn-backup.service
+
+[Install]
+WantedBy=timers.target

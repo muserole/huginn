@@ -1,0 +1,19 @@
+[Unit]
+Description=Huginn online configuration and SQLite backup
+After=huginn.service
+
+[Service]
+Type=oneshot
+User=huginn
+Group=huginn
+WorkingDirectory=/opt/huginn
+Environment=HOME=/var/lib/huginn PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/huginn/.venv/bin/python /opt/huginn/backup.py create --config /var/lib/huginn/sources.json --out /var/lib/huginn/out --dest /var/backups/huginn --keep 14
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups/huginn

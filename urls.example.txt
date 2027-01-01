@@ -1,0 +1,5 @@
+# 公开网址示例，选自信源清单。请核实目标栏目和访问许可后使用。
+# 本文件没有逐站验证通过的含义。以 # 开头的行不抓取。
+https://www.nber.org/papers
+https://www.ngfs.net/en/publications-and-statistics/ngfs-publications
+https://www.cf40.org.cn/

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="webgrab-token" content="__WEBGRAB_TOKEN__">
+<title>信源管理 · Huginn</title>
+<link rel="stylesheet" href="/console.css">
+<script defer src="/console.js"></script>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+    <circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="9" opacity=".6"/><path d="M18 18 31 5M18 2v4M18 30v4M2 18h4M30 18h4"/>
+    <circle cx="18" cy="18" r="2.6" fill="currentColor"/><circle cx="10" cy="14" r="2" fill="#122e42"/><circle cx="24" cy="24" r="1.6" fill="#122e42"/>
+  </svg>Huginn</div>
+  <nav id="nav" aria-label="工作台"></nav>
+  <div class="sidecap">研究领域</div>
+  <div id="topics"></div>
+  <div class="sidefoot"><i></i><span id="server">正在连接本机服务</span></div>
+</aside>
+<main>
+  <header><div id="crumb">工作台</div><span id="demo" hidden>离线演示</span><span id="updated"></span><button id="refresh" class="plain" aria-label="刷新数据" title="刷新数据"></button></header>
+  <div class="body">
+    <div class="heading"><div><h1 id="title">信源管理</h1><span id="service"></span></div><div class="actions">
+      <button id="exchange" hidden>导入 OPML</button>
+      <button id="importConfig" hidden>导入配置</button><button id="exportConfig" hidden>导出配置</button>
+      <button id="schedule"></button><button id="add" class="primary"></button></div>
+    </div>
+    <p id="banner" hidden></p>
+    <div id="stats"></div>
+    <section class="sheet" aria-label="列表">
+      <div id="scheduler" role="group" aria-label="全局调度状态" hidden>
+        <div id="workload"></div>
+        <select id="phase" aria-label="调度阶段"></select>
+      </div>
+      <div id="toolbar">
+        <label class="search"><span id="mag"></span><input type="search" id="search" maxlength="256" aria-label="关键词搜索" autocomplete="off" placeholder="搜索信源、机构或网址"></label>
+        <select id="channel" aria-label="信息渠道" hidden></select>
+        <select id="sort" aria-label="资料排序" hidden>
+          <option value="published">最新发布</option>
+          <option value="collected">最近收录</option>
+          <option value="updated">最近更新</option>
+        </select>
+        <select id="org" aria-label="机构"><option>全部机构</option></select>
+        <select id="period" aria-label="监测频率或时间"></select>
+        <select id="status" aria-label="状态"></select>
+        <button class="plain" id="reset">重置</button>
+      </div>
+      <div id="bulk" hidden></div>
+      <div id="list" aria-live="polite"></div>
+      <div id="pager"></div>
+    </section>
+    <footer id="foot"></footer>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请在浏览器中开启 JavaScript 以使用管理功能。</noscript>
+</body>
+</html>
